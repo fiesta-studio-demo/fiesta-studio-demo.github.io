@@ -1,0 +1,31 @@
+name: Demo na GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zlozenie paczki demo
+        run: |
+          cat demo.zip.part* > demo.zip
+          echo "d5e9cf1443a9b84c883eb5ae49e33344b668fa327449808c06d1f6ff79330f21  demo.zip" | sha256sum -c -
+          unzip -q demo.zip -d site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
