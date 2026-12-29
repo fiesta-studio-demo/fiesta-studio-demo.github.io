@@ -21,7 +21,7 @@ jobs:
       - name: Zlozenie paczki demo
         run: |
           cat demo.zip.part* > demo.zip
-          echo "f558eff8918ead0a22114e20fcb8ddc46b234a367f3e5799146214b39d0bc913  demo.zip" | sha256sum -c -
+          echo "e6656ed7229527d352b7f1266841d2a1f5553fd1e7c59b14305833475be6bfd2  demo.zip" | sha256sum -c -
           unzip -q demo.zip -d site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
